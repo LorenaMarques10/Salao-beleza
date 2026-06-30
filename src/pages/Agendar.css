@@ -1,0 +1,155 @@
+.agendar-container { padding: 20px 16px; }
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--rosa);
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.btn-back:hover { opacity: 1; }
+
+.agendar-title {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin: 0 0 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.agendar-form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+.agendar-form label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: -8px;
+}
+
+.agendar-form select,
+.agendar-form input[type="date"] {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  outline: none;
+  background: #fdf9fa;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.agendar-form select:focus,
+.agendar-form input[type="date"]:focus {
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(244,143,177,0.2);
+  background: var(--white);
+}
+
+.horarios-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 0 0 12px;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hora-btn {
+  padding: 12px 0;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.hora-btn.livre {
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #bbf7d0;
+}
+
+.hora-btn.livre:hover {
+  background: #dcfce7;
+  transform: translateY(-1px);
+}
+
+.hora-btn.ocupado {
+  background: #fff1f2;
+  color: #dc2626;
+  border-color: #fecdd3;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.hora-btn.selecionado {
+  background: linear-gradient(135deg, var(--rosa), var(--rosa-dark));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(244,143,177,0.4);
+  transform: translateY(-1px);
+}
+
+.legenda { display: flex; gap: 16px; font-size: 0.75rem; margin-bottom: 24px; }
+.leg { display: flex; align-items: center; gap: 5px; color: var(--text-muted); font-weight: 500; }
+.leg.livre { color: #16a34a; }
+.leg.ocupado { color: #dc2626; }
+.leg.selecionado { color: var(--rosa); }
+
+.ag-erro {
+  color: #dc2626;
+  font-size: 0.82rem;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+}
+
+.btn-confirmar { width: 100%; margin-top: 4px; }
+
+.agendar-sucesso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 56px);
+  padding: 32px 28px;
+  text-align: center;
+  gap: 6px;
+}
+
+.sucesso-icon { font-size: 3rem; margin-bottom: 12px; }
+
+.agendar-sucesso h2 {
+  color: var(--rosa);
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.agendar-sucesso p { color: var(--text-muted); font-size: 0.92rem; margin: 2px 0; }
+.agendar-sucesso .btn-primary { margin-top: 24px; width: 100%; }
