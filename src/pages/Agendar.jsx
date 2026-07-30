@@ -18,6 +18,12 @@ export default function Agendar() {
   const [sucesso, setSucesso] = useState(false);
   const [erro, setErro] = useState('');
 
+  const pick = (field, value) => {
+    setForm(f => ({ ...f, [field]: value }));
+    setHoraSel('');
+    setErro('');
+  };
+
   const set = (field) => (e) => {
     setForm(f => ({ ...f, [field]: e.target.value }));
     setHoraSel('');
@@ -38,10 +44,14 @@ export default function Agendar() {
     <div className="page">
       <Header />
       <div className="agendar-sucesso">
-        <div className="sucesso-icon">🌸</div>
-        <h2>Agendado!</h2>
-        <p><strong>{form.servico}</strong> com <strong>{form.profissional}</strong></p>
-        <p>{new Date(`${form.data}T12:00`).toLocaleDateString('pt-BR')} às {horaSel}</p>
+        <div className="sucesso-blob">🌸</div>
+        <h2>Tudo certo!</h2>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Seu agendamento foi confirmado</p>
+        <div className="sucesso-detalhe">
+          <p><strong>{form.servico}</strong></p>
+          <p><strong>{form.profissional}</strong></p>
+          <p>{new Date(`${form.data}T12:00`).toLocaleDateString('pt-BR')} às <strong>{horaSel}</strong></p>
+        </div>
         <button className="btn-primary" onClick={() => navigate('/')}>Ver meus agendamentos</button>
       </div>
     </div>
@@ -53,27 +63,58 @@ export default function Agendar() {
       <div className="agendar-container">
         <button className="btn-back" onClick={() => navigate('/')}>← Voltar</button>
         <h2 className="agendar-title">Novo Agendamento</h2>
+        <p className="agendar-subtitle">Escolha o serviço, profissional e data</p>
 
-        <div className="agendar-form">
-          <label>Serviço</label>
-          <select value={form.servico} onChange={set('servico')}>
-            <option value="">Selecione...</option>
-            {SERVICOS.map(s => <option key={s}>{s}</option>)}
-          </select>
+        <div className="balao-field balao-field--column">
+          <div className="balao-field-header">
+            <div className="balao-icon balao-icon--text">Serviço</div>
+          </div>
+          <div className="opcoes-grid">
+            {SERVICOS.map(s => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => pick('servico', s)}
+                className={`opcao-chip ${form.servico === s ? 'opcao-chip--ativo' : ''}`}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          <label>Profissional</label>
-          <select value={form.profissional} onChange={set('profissional')}>
-            <option value="">Selecione...</option>
-            {PROFISSIONAIS.map(p => <option key={p}>{p}</option>)}
-          </select>
+        <div className="balao-field balao-field--column">
+          <div className="balao-field-header">
+            <div className="balao-icon balao-icon--text">Profissional</div>
+          </div>
+          <div className="opcoes-grid">
+            {PROFISSIONAIS.map(p => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => pick('profissional', p)}
+                className={`opcao-chip ${form.profissional === p ? 'opcao-chip--ativo' : ''}`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        </div>
 
-          <label>Data</label>
-          <input type="date" min={hoje} value={form.data} onChange={set('data')} />
+        <div className="balao-field balao-field--column">
+          <div className="balao-field-header">
+            <div className="balao-icon balao-icon--text">Data</div>
+          </div>
+          <div className="balao-content">
+            <input type="date" min={hoje} value={form.data} onChange={set('data')} />
+          </div>
         </div>
 
         {pronto && (
-          <>
-            <h3 className="horarios-title">Horários disponíveis</h3>
+          <div className="horarios-card">
+            <div className="horarios-header">
+              <p className="horarios-card-title">Horários disponíveis</p>
+            </div>
             <div className="horarios-grid">
               {HORARIOS.map(h => {
                 const ocupado = isHorarioOcupado(form.profissional, form.data, h);
@@ -95,7 +136,7 @@ export default function Agendar() {
               <span className="leg ocupado">● Ocupado</span>
               <span className="leg selecionado">● Selecionado</span>
             </div>
-          </>
+          </div>
         )}
 
         {erro && <p className="ag-erro">{erro}</p>}

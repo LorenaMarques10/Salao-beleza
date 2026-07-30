@@ -3,19 +3,19 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --rosa: #f48fb1;
-  --rosa-dark: #e06090;
-  --rosa-light: #fce4ec;
-  --rosa-mid: #f8bbd0;
+  --rosa: #ffa1ba;
+  --rosa-dark: #e8728f;
+  --rosa-light: #ffe0ea;
+  --rosa-mid: #ffbece;
   --text: #3d1a2e;
   --text-muted: #9c6d7e;
-  --border: #f8d0e0;
+  --border: #ffd0de;
   --bg: #fff5f8;
   --white: #ffffff;
   --radius: 14px;
-  --shadow-sm: 0 1px 4px rgba(244,143,177,0.12);
-  --shadow-md: 0 4px 20px rgba(244,143,177,0.2);
-  --shadow-lg: 0 8px 40px rgba(244,143,177,0.25);
+  --shadow-sm: 0 1px 4px rgba(255,161,186,0.12);
+  --shadow-md: 0 4px 20px rgba(255,161,186,0.2);
+  --shadow-lg: 0 8px 40px rgba(255,161,186,0.25);
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
 
