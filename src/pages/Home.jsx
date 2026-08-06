@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { CATEGORIAS, SERVICOS, PROFISSIONAIS, getAgendamentosByCliente } from '../utils/storage';
+import { CATEGORIAS, SERVICOS, SALOES, getAgendamentosByCliente } from '../utils/storage';
 import { Stars, Avatar, SkeletonCard } from '../components/UI';
 import BottomNav from '../components/BottomNav';
 
@@ -91,27 +91,27 @@ export default function Home() {
             <span style={{ fontSize: '3rem' }}>🎨</span>
           </div>
 
-          {/* Profissionais em destaque */}
+          {/* Salões próximos */}
           <div>
             <div className="section-header">
-              <span className="section-title">Profissionais</span>
-              <button onClick={() => navigate('/profissionais')}>Ver todos</button>
+              <span className="section-title">Salões próximos</span>
+              <button onClick={() => navigate('/saloes')}>Ver todos</button>
             </div>
             {loading ? (
               <div className="h-scroll">
-                {[1,2,3].map(i => <div key={i} className="skeleton" style={{ width: 130, height: 160, borderRadius: 'var(--radius-lg)', flexShrink: 0 }} />)}
+                {[1,2,3].map(i => <div key={i} className="skeleton" style={{ width: 160, height: 130, borderRadius: 'var(--radius-lg)', flexShrink: 0 }} />)}
               </div>
             ) : (
               <div className="h-scroll">
-                {PROFISSIONAIS.map(p => (
-                  <div key={p.id} className="card" style={{ padding: 16, width: 140, flexShrink: 0, cursor: 'pointer', textAlign: 'center' }}
-                    onClick={() => navigate(`/profissional/${p.id}`)}>
-                    <Avatar nome={p.nome} size={52} />
-                    <p style={{ fontWeight: 600, fontSize: '0.82rem', marginTop: 10, color: 'var(--text)' }}>{p.nome.split(' ')[0]}</p>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)', marginTop: 2 }}>{p.especialidade.split(' ')[0]}</p>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, marginTop: 6 }}>
+                {SALOES.map(s => (
+                  <div key={s.id} className="card" style={{ padding: 16, width: 170, flexShrink: 0, cursor: 'pointer' }}
+                    onClick={() => navigate(`/salao/${s.id}`)}>  
+                    <div style={{ fontSize: '2rem', marginBottom: 8 }}>{s.icone}</div>
+                    <p style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text)' }}>{s.nome}</p>
+                    <p className="text-xs" style={{ color: 'var(--text-muted)', marginTop: 2 }}>📍 {s.bairro}</p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 6 }}>
                       <span style={{ color: '#FFB800', fontSize: '0.75rem' }}>★</span>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text)' }}>{p.nota}</span>
+                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text)' }}>{s.nota}</span>
                     </div>
                   </div>
                 ))}

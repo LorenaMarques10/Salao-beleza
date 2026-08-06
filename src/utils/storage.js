@@ -1,4 +1,11 @@
 // ── Mock data ──────────────────────────────────────────────
+export const SALOES = [
+  { id: 1, nome: 'Studio Ana Lima', endereco: 'Rua das Flores, 123 - Centro', bairro: 'Centro', cidade: 'São Paulo', nota: 4.9, avaliacoes: 312, icone: '💇‍♀️', descricao: 'Especializado em cortes femininos, coloração e tratamentos capilares.', profissionais: [1], servicos: [1, 2, 5], horario: 'Seg–Sáb 9h–19h' },
+  { id: 2, nome: 'Barbearia Mendes', endereco: 'Av. Paulista, 456 - Bela Vista', bairro: 'Bela Vista', cidade: 'São Paulo', nota: 4.8, avaliacoes: 198, icone: '💈', descricao: 'Barbearia moderna com foco em cortes masculinos e degradê.', profissionais: [2, 5], servicos: [3, 4, 11], horario: 'Seg–Sáb 8h–20h' },
+  { id: 3, nome: 'Espaço Beleza Beatriz', endereco: 'Rua Augusta, 789 - Consolação', bairro: 'Consolação', cidade: 'São Paulo', nota: 4.9, avaliacoes: 276, icone: '💅', descricao: 'Manicure, pedicure e estética com atendimento personalizado.', profissionais: [3], servicos: [6, 7, 8], horario: 'Ter–Dom 9h–18h' },
+  { id: 4, nome: 'Studio Fernanda', endereco: 'Rua Oscar Freire, 321 - Jardins', bairro: 'Jardins', cidade: 'São Paulo', nota: 4.7, avaliacoes: 154, icone: '✨', descricao: 'Design de sobrancelhas e maquiagem profissional para eventos.', profissionais: [4], servicos: [9, 10], horario: 'Seg–Sex 10h–19h' },
+];
+
 export const PROFISSIONAIS = [
   { id: 1, nome: 'Ana Lima', especialidade: 'Cabelo & Coloração', nota: 4.9, avaliacoes: 312, bio: 'Especialista em coloração e cortes modernos com 8 anos de experiência.', avatar: null, servicos: [1,2,5], horarios: ['09:00','09:30','10:00','11:00','14:00','15:00','16:00'] },
   { id: 2, nome: 'Carlos Mendes', especialidade: 'Barba & Corte', nota: 4.8, avaliacoes: 198, bio: 'Barbeiro profissional especializado em degradê e barba modelada.', avatar: null, servicos: [3,4], horarios: ['08:00','08:30','09:00','10:30','13:00','14:30','17:00'] },
@@ -10,21 +17,17 @@ export const PROFISSIONAIS = [
 export const SERVICOS = [
   { id: 1, nome: 'Corte Feminino', categoria: 'Cabelo', icone: '✂️', tempo: '45 min', preco: 80, nota: 4.9, descricao: 'Corte personalizado com lavagem, hidratação e finalização profissional.' },
   { id: 2, nome: 'Coloração', categoria: 'Coloração', icone: '🎨', tempo: '2h', preco: 180, nota: 4.8, descricao: 'Coloração completa com produtos de alta qualidade e proteção dos fios.' },
-  { id: 3, nome: 'Corte Masculino', categoria: 'Cabelo', icone: '💈', tempo: '30 min', preco: 45, nota: 4.9, descricao: 'Corte moderno com acabamento perfeito e lavagem inclusa.' },
-  { id: 4, nome: 'Barba', categoria: 'Barba', icone: '🪒', tempo: '30 min', preco: 35, nota: 4.8, descricao: 'Modelagem e hidratação de barba com navalha e produtos premium.' },
   { id: 5, nome: 'Escova Progressiva', categoria: 'Cabelo', icone: '💆', tempo: '3h', preco: 250, nota: 4.7, descricao: 'Alisamento progressivo com fórmula exclusiva e sem formol.' },
   { id: 6, nome: 'Manicure', categoria: 'Manicure', icone: '💅', tempo: '45 min', preco: 40, nota: 4.9, descricao: 'Cuidado completo das unhas com esmaltação e hidratação das mãos.' },
   { id: 7, nome: 'Pedicure', categoria: 'Manicure', icone: '🦶', tempo: '50 min', preco: 45, nota: 4.8, descricao: 'Tratamento completo dos pés com esfoliação e hidratação.' },
   { id: 8, nome: 'Limpeza de Pele', categoria: 'Estética', icone: '✨', tempo: '1h', preco: 120, nota: 4.8, descricao: 'Limpeza profunda com extração, tonificação e hidratação facial.' },
   { id: 9, nome: 'Design de Sobrancelha', categoria: 'Sobrancelha', icone: '👁️', tempo: '30 min', preco: 50, nota: 4.9, descricao: 'Modelagem personalizada com henna ou micropigmentação.' },
   { id: 10, nome: 'Maquiagem', categoria: 'Estética', icone: '💄', tempo: '1h', preco: 150, nota: 4.7, descricao: 'Maquiagem profissional para eventos, festas e ocasiões especiais.' },
-  { id: 11, nome: 'Degradê', categoria: 'Cabelo', icone: '✂️', tempo: '40 min', preco: 55, nota: 4.9, descricao: 'Corte degradê com acabamento perfeito e estilo moderno.' },
 ];
 
 export const CATEGORIAS = [
   { id: 'todos', label: 'Todos', icone: '⚡' },
   { id: 'Cabelo', label: 'Cabelo', icone: '✂️' },
-  { id: 'Barba', label: 'Barba', icone: '🪒' },
   { id: 'Coloração', label: 'Coloração', icone: '🎨' },
   { id: 'Estética', label: 'Estética', icone: '✨' },
   { id: 'Manicure', label: 'Manicure', icone: '💅' },

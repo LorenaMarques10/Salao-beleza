@@ -12,12 +12,12 @@ export function Perfil() {
   const navigate = useNavigate();
 
   const MENU = [
-    { icon: '👤', label: 'Dados pessoais', path: '/perfil/editar' },
-    { icon: '📍', label: 'Endereços', path: null },
-    { icon: '⚙️', label: 'Configurações', path: '/perfil/configuracoes' },
-    { icon: '🔔', label: 'Notificações', path: '/notificacoes' },
-    { icon: '❓', label: 'Ajuda e suporte', path: '/perfil/suporte' },
-    { icon: '📋', label: 'Histórico', path: '/historico' },
+    { label: 'Dados pessoais', path: '/perfil/editar' },
+    { label: 'Endereços', path: null },
+    { label: 'Configurações', path: '/perfil/configuracoes' },
+    { label: 'Notificações', path: '/notificacoes' },
+    { label: 'Ajuda e suporte', path: '/perfil/suporte' },
+    { label: 'Histórico', path: '/historico' },
   ];
 
   return (
@@ -47,7 +47,6 @@ export function Perfil() {
                     display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px',
                     fontFamily: 'Poppins, sans-serif', textAlign: 'left',
                   }}>
-                  <span style={{ fontSize: '1.1rem', width: 28, textAlign: 'center' }}>{item.icon}</span>
                   <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 500, color: 'var(--text)' }}>{item.label}</span>
                   {item.path && <span style={{ color: 'var(--gray-dark)', fontSize: '1rem' }}>›</span>}
                 </button>
@@ -57,7 +56,7 @@ export function Perfil() {
 
           <button className="btn btn-full" onClick={logout}
             style={{ background: '#FEE8E8', color: '#C0392B', border: 'none', marginTop: 8 }}>
-            🚪 Sair da conta
+            Sair da conta
           </button>
         </div>
       </div>
@@ -139,11 +138,11 @@ export function Configuracoes() {
   );
 
   const items = [
-    { icon: '🌙', label: 'Tema escuro', on: dark, onToggle: () => setDark(d => !d) },
-    { icon: '🔔', label: 'Notificações push', on: notifs, onToggle: () => setNotifs(n => !n) },
-    { icon: '🔒', label: 'Privacidade', on: privacidade, onToggle: () => setPrivacidade(p => !p) },
-    { icon: '🌐', label: 'Idioma', value: 'Português' },
-    { icon: '🔑', label: 'Segurança', value: 'Alterar senha' },
+    { label: 'Tema escuro', on: dark, onToggle: () => setDark(d => !d) },
+    { label: 'Notificações push', on: notifs, onToggle: () => setNotifs(n => !n) },
+    { label: 'Privacidade', on: privacidade, onToggle: () => setPrivacidade(p => !p) },
+    { label: 'Idioma', value: 'Português' },
+    { label: 'Segurança', value: 'Alterar senha' },
   ];
 
   return (
@@ -155,7 +154,6 @@ export function Configuracoes() {
             <div key={i}>
               {i > 0 && <div className="divider" style={{ margin: '0 16px' }} />}
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px' }}>
-                <span style={{ fontSize: '1.1rem', width: 28, textAlign: 'center' }}>{item.icon}</span>
                 <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 500, color: 'var(--text)' }}>{item.label}</span>
                 {item.onToggle
                   ? <Toggle on={item.on} onToggle={item.onToggle} />
@@ -182,9 +180,9 @@ export function Suporte() {
   ];
 
   const canais = [
-    { icon: '💬', label: 'Chat online', desc: 'Resposta em minutos', color: 'var(--pink-light)' },
-    { icon: '📱', label: 'WhatsApp', desc: '(11) 99999-0000', color: '#E8F8F0' },
-    { icon: '📞', label: 'Telefone', desc: '0800 000 0000', color: '#E3F0FB' },
+    { label: 'Chat online', desc: 'Resposta em minutos', color: 'var(--pink-light)' },
+    { label: 'WhatsApp', desc: '(11) 99999-0000', color: '#E8F8F0' },
+    { label: 'Telefone', desc: '0800 000 0000', color: '#E3F0FB' },
   ];
 
   return (
@@ -196,9 +194,6 @@ export function Suporte() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {canais.map((c, i) => (
               <div key={i} className="card" style={{ padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'center', cursor: 'pointer' }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, background: c.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>
-                  {c.icon}
-                </div>
                 <div style={{ flex: 1 }}>
                   <p style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text)' }}>{c.label}</p>
                   <p className="text-xs" style={{ color: 'var(--text-muted)', marginTop: 2 }}>{c.desc}</p>

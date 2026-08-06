@@ -12,6 +12,7 @@ import Home from './pages/Home';
 import Buscar from './pages/Buscar';
 import { ListaServicos, DetalheServico } from './pages/Servicos';
 import { ListaProfissionais, PerfilProfissional } from './pages/Profissionais';
+import { ListaSaloes, DetalheSalao } from './pages/Saloes';
 import { EscolhaData, EscolhaHorario, Confirmacao, AgendamentoSucesso } from './pages/Agendar';
 import Agendamentos from './pages/Agendamentos';
 import { Favoritos, Notificacoes, Avaliacao, Historico } from './pages/Extras';
@@ -40,6 +41,8 @@ function AppRoutes() {
       <Route path="/servico/:id" element={<PrivateRoute><DetalheServico /></PrivateRoute>} />
       <Route path="/profissionais" element={<PrivateRoute><ListaProfissionais /></PrivateRoute>} />
       <Route path="/profissional/:id" element={<PrivateRoute><PerfilProfissional /></PrivateRoute>} />
+      <Route path="/saloes" element={<PrivateRoute><ListaSaloes /></PrivateRoute>} />
+      <Route path="/salao/:id" element={<PrivateRoute><DetalheSalao /></PrivateRoute>} />
 
       <Route path="/agendar" element={<PrivateRoute><EscolhaData /></PrivateRoute>} />
       <Route path="/agendar/horario" element={<PrivateRoute><EscolhaHorario /></PrivateRoute>} />

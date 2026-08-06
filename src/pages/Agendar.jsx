@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { SERVICOS, PROFISSIONAIS, HORARIOS_DISPONIVEIS, saveAgendamento } from '../utils/storage';
-import { PageHeader, Avatar, Toast } from '../components/UI';
+import { SERVICOS, PROFISSIONAIS, SALOES, HORARIOS_DISPONIVEIS, saveAgendamento } from '../utils/storage';
+import { PageHeader, Toast } from '../components/UI';
 
 // ── Helpers ──────────────────────────────────────────────────
 function getDiasDoMes(ano, mes) {
@@ -28,6 +28,7 @@ export function EscolhaData() {
   const dias = getDiasDoMes(ano, mes);
   const servicoId = params.get('servicoId');
   const profissionalId = params.get('profissionalId');
+  const salaoId = params.get('salaoId');
 
   function isPast(dia) {
     if (!dia) return true;
@@ -46,7 +47,12 @@ export function EscolhaData() {
 
   function avancar() {
     const data = `${ano}-${String(mes+1).padStart(2,'0')}-${String(diaSel).padStart(2,'0')}`;
-    const q = new URLSearchParams({ data, ...(servicoId && { servicoId }), ...(profissionalId && { profissionalId }) });
+    const q = new URLSearchParams({
+      data,
+      ...(servicoId && { servicoId }),
+      ...(profissionalId && { profissionalId }),
+      ...(salaoId && { salaoId }),
+    });
     navigate(`/agendar/horario?${q}`);
   }
 
@@ -55,23 +61,19 @@ export function EscolhaData() {
       <PageHeader title="Escolha a data" onBack={() => navigate(-1)} />
 
       <div style={{ padding: '0 20px 32px', display: 'flex', flexDirection: 'column', gap: 20 }}>
-        {/* Calendário */}
         <div className="card" style={{ padding: '20px' }}>
-          {/* Nav mês */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
             <button onClick={() => navMes(-1)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem', color: 'var(--text-muted)' }}>‹</button>
             <p style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text)' }}>{MESES[mes]} {ano}</p>
             <button onClick={() => navMes(1)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem', color: 'var(--text-muted)' }}>›</button>
           </div>
 
-          {/* Dias da semana */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, marginBottom: 8 }}>
             {DIAS_SEMANA.map(d => (
               <div key={d} style={{ textAlign: 'center', fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', padding: '4px 0' }}>{d}</div>
             ))}
           </div>
 
-          {/* Dias */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
             {dias.map((dia, i) => {
               const past = isPast(dia);
@@ -121,9 +123,15 @@ export function EscolhaHorario() {
   const data = params.get('data');
   const servicoId = params.get('servicoId');
   const profissionalId = params.get('profissionalId');
+  const salaoId = params.get('salaoId');
 
   function avancar() {
-    const q = new URLSearchParams({ data, hora: horaSel, ...(servicoId && { servicoId }), ...(profissionalId && { profissionalId }) });
+    const q = new URLSearchParams({
+      data, hora: horaSel,
+      ...(servicoId && { servicoId }),
+      ...(profissionalId && { profissionalId }),
+      ...(salaoId && { salaoId }),
+    });
     navigate(`/agendar/confirmar?${q}`);
   }
 
@@ -182,11 +190,13 @@ export function Confirmacao() {
 
   const servicoId = Number(params.get('servicoId'));
   const profissionalId = Number(params.get('profissionalId'));
+  const salaoId = Number(params.get('salaoId'));
   const data = params.get('data');
   const hora = params.get('hora');
 
   const servico = SERVICOS.find(s => s.id === servicoId) || SERVICOS[0];
   const profissional = PROFISSIONAIS.find(p => p.id === profissionalId) || PROFISSIONAIS[0];
+  const salao = SALOES.find(s => s.id === salaoId);
 
   async function confirmar() {
     setLoading(true);
@@ -195,6 +205,7 @@ export function Confirmacao() {
       clienteEmail: usuario.email,
       servicoId: servico.id,
       profissionalId: profissional.id,
+      salaoId: salao?.id,
       data, hora,
       status: 'proximo',
       valor: servico.preco,
@@ -216,6 +227,7 @@ export function Confirmacao() {
           <p style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)', marginBottom: 16 }}>Resumo</p>
 
           {[
+            ...(salao ? [{ label: 'Salão', value: salao.nome, icon: salao.icone }] : []),
             { label: 'Serviço', value: servico.nome, icon: servico.icone },
             { label: 'Profissional', value: profissional.nome, icon: '👤' },
             { label: 'Data', value: dataFmt, icon: '📅' },

@@ -3,8 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 const TABS = [
   { path: '/', icon: '⊞', label: 'Home' },
   { path: '/buscar', icon: '◎', label: 'Buscar' },
+  { path: '/saloes', icon: '✂️', label: 'Salões' },
   { path: '/agendamentos', icon: '📅', label: 'Agenda' },
-  { path: '/favoritos', icon: '♡', label: 'Favoritos' },
   { path: '/perfil', icon: '◉', label: 'Perfil' },
 ];
 

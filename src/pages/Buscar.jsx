@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { SERVICOS, PROFISSIONAIS, CATEGORIAS } from '../utils/storage';
+import { SERVICOS, PROFISSIONAIS, SALOES, CATEGORIAS } from '../utils/storage';
 import { Stars, Avatar } from '../components/UI';
 import BottomNav from '../components/BottomNav';
 
@@ -10,6 +10,9 @@ export default function Buscar() {
   const navigate = useNavigate();
 
   const q = query.toLowerCase();
+  const saloes = SALOES.filter(s =>
+    !q || s.nome.toLowerCase().includes(q) || s.bairro.toLowerCase().includes(q)
+  );
   const servicos = SERVICOS.filter(s =>
     (catAtiva === 'todos' || s.categoria === catAtiva) &&
     (!q || s.nome.toLowerCase().includes(q) || s.categoria.toLowerCase().includes(q))
@@ -27,7 +30,7 @@ export default function Buscar() {
             <span style={{ color: 'var(--gray-dark)' }}>🔍</span>
             <input
               autoFocus
-              placeholder="Serviços, profissionais..."
+              placeholder="Salões, serviços..."
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -50,6 +53,34 @@ export default function Buscar() {
         </div>
 
         <div style={{ padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 24 }}>
+          {/* Salões */}
+          <div>
+            <p className="section-title" style={{ marginBottom: 12 }}>Salões</p>
+            {saloes.length === 0 ? (
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Nenhum salão encontrado</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {saloes.map(s => (
+                  <div key={s.id} className="card" style={{ padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'center', cursor: 'pointer' }}
+                    onClick={() => navigate(`/salao/${s.id}`)}>  
+                    <div style={{ width: 46, height: 46, borderRadius: 13, background: 'var(--pink-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', flexShrink: 0 }}>
+                      {s.icone}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <p style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text)' }}>{s.nome}</p>
+                      <p className="text-xs" style={{ color: 'var(--text-muted)', marginTop: 2 }}>📍 {s.bairro}</p>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                        <Stars nota={s.nota} />
+                        <span className="text-xs" style={{ color: 'var(--text-muted)' }}>({s.avaliacoes})</span>
+                      </div>
+                    </div>
+                    <span style={{ color: 'var(--gray-dark)', fontSize: '1rem' }}>›</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* Profissionais */}
           {(!q || profissionais.length > 0) && (
             <div>
